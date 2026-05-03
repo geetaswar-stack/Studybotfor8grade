@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8th Grade GSCERT | Maths & Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #131929;
+    --card: #1a2236;
+    --border: #2a3550;
+    --text: #e8edf5;
+    --muted: #7a8aaa;
+    --math-accent: #f7c948;
+    --sci-accent: #3ee8b5;
+    --highlight: #ff6b6b;
+    --blue: #4dabf7;
+    --purple: #b197fc;
+    --font-head: 'Sora', sans-serif;
+    --font-body: 'Sora', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #1a2a4a 0%, var(--bg) 70%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(247,201,72,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(62,232,181,0.08) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(247,201,72,0.12);
+    border: 1px solid rgba(247,201,72,0.3);
+    color: var(--math-accent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+
+  .hero h1 span.math { color: var(--math-accent); }
+  .hero h1 span.sci { color: var(--sci-accent); }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .hero-nav {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-math {
+    background: var(--math-accent);
+    color: #1a1200;
+  }
+  .btn-math:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(247,201,72,0.35); }
+
+  .btn-sci {
+    background: var(--sci-accent);
+    color: #001a13;
+  }
+  .btn-sci:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(62,232,181,0.35); }
+
+  /* FLOATING FORMULA */
+  .float-formulas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .float-f {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: rgba(247,201,72,0.18);
+    animation: floatDrift linear infinite;
+  }
+
+  /* MAIN LAYOUT */
+  main { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+  /* SECTION */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-label .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-math { background: var(--math-accent); }
+  .dot-sci { background: var(--sci-accent); }
+
+  .section-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  /* CHAPTER GRID */
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 5rem;
+  }
+
+  .chapter-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .chapter-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(247,201,72,0.3);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .chapter-card.sci:hover {
+    border-color: rgba(62,232,181,0.3);
+  }
+
+  .card-header {
+    padding: 1.25rem 1.5rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .icon-math { background: rgba(247,201,72,0.12); }
+  .icon-sci  { background: rgba(62,232,181,0.12); }
+
+  .card-meta { flex: 1; }
+
+  .card-num {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .card-body {
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+
+  /* KEY CONCEPTS */
+  .concepts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .concept-tag {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .tag-math {
+    background: rgba(247,201,72,0.1);
+    color: var(--math-accent);
+    border: 1px solid rgba(247,201,72,0.2);
+  }
+
+  .tag-sci {
+    background: rgba(62,232,181,0.1);
+    color: var(--sci-accent);
+    border: 1px solid rgba(62,232,181,0.2);
+  }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--math-accent);
+    line-height: 1.6;
+  }
+
+  .formula-box.sci-formula {
+    color: var(--sci-accent);
+  }
+
+  /* EXPAND TOGGLE */
+  .expand-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    margin-top: 0.75rem;
+    transition: color 0.2s;
+  }
+  .expand-btn:hover { color: var(--text); }
+  .expand-btn .arrow { transition: transform 0.3s; display: inline-block; }
+  .expand-btn.open .arrow { transform: rotate(180deg); }
+
+  .expand-content {
+    display: none;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .expand-content.open { display: block; animation: fadeDown 0.3s ease; }
+
+  .expand-content h4 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+  }
+
+  .expand-content ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .expand-content ul li {
+    font-size: 0.83rem;
+    color: var(--text);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .expand-content ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--math-accent);
+    font-weight: 700;
+  }
+
+  .sci .expand-content ul li::before { color: var(--sci-accent); }
+
+  /* QUICK FACTS STRIP */
+  .fact-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 5rem;
+  }
+
+  .fact-item { text-align: center; }
+  .fact-num {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--math-accent);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .fact-label { font-size: 0.8rem; color: var(--muted); }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatDrift {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    5%   { opacity: 1; }
+    95%  { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(30deg); opacity: 0; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* TABLE */
+  .mini-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 0.75rem; }
+  .mini-table th { background: rgba(255,255,255,0.06); color: var(--muted); font-weight: 600; text-align: left; padding: 0.4rem 0.6rem; }
+  .mini-table td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--border); }
+  .mini-table tr:last-child td { border-bottom: none; }
+
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,15,26,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .nav-logo {
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .nav-logo span.m { color: var(--math-accent); }
+  .nav-logo span.s { color: var(--sci-accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .chapter-grid { grid-template-columns: 1fr; }
+    .fact-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <div class="nav-logo">
+    <span class="m">M</span><span>&</span><span class="s">S</span>
+    <span style="color:var(--muted);font-weight:400;font-size:0.78rem;">GSCERT · Class 8</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#maths">Mathematics</a></li>
+    <li><a href="#science">Science</a></li>
+    <li><a href="#tips">Study Tips</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="float-formulas" id="floatContainer"></div>
+
+  <div class="hero-badge">GSCERT Syllabus · Class VIII · Goa</div>
+  <h1>
+    <span class="math">Maths</span> &<br>
+    <span class="sci">Science</span><br>
+    Made Simple
+  </h1>
+  <p>Full syllabus coverage for 8th grade GSCERT students. Every chapter explained clearly with formulas, concepts, and key points.</p>
+  <div class="hero-nav">
+    <a href="#maths" class="btn btn-math">📐 Mathematics</a>
+    <a href="#science" class="btn btn-sci">🔬 Science</a>
+  </div>
+</div>
+
+<main>
+
+  <!-- STATS -->
+  <div class="fact-strip reveal" style="margin-top: 3rem;">
+    <div class="fact-item">
+      <span class="fact-num">13</span>
+      <span class="fact-label">Maths Chapters</span>
+    </div>
+    <div class="fact-item">
+      <span class="fact-num">18</span>
+      <span class="fact-label">Science Chapters</span>
+    </div>
+    <div class="fact-item">
+      <span class="fact-num">100+</span>
+      <span class="fact-label">Key Formulas</span>
+    </div>
+    <div class="fact-item">
+      <span class="fact-num" style="color:var(--sci-accent)">8th</span>
+      <span class="fact-label">Standard GSCERT</span>
+    </div>
+  </div>
+
+  <!-- ==================== MATHS ==================== -->
+  <section id="maths">
+    <div class="section-label reveal">
+      <span class="dot dot-math"></span>
+      <span style="color:var(--math-accent)">Mathematics</span>
+    </div>
+    <div class="section-title reveal">8th Grade Maths Chapters</div>
+    <div class="section-sub reveal">All topics as per GSCERT Goa syllabus — formulas, concepts & tips included.</div>
+
+    <div class="chapter-grid">
+
+      <!-- Ch 1 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">🔢</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 01</div>
+            <div class="card-title">Rational Numbers</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Numbers that can be written as p/q where q ≠ 0. Includes integers, fractions, and their properties.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">Closure</span>
+            <span class="concept-tag tag-math">Commutativity</span>
+            <span class="concept-tag tag-math">Associativity</span>
+            <span class="concept-tag tag-math">Distributivity</span>
+          </div>
+          <div class="formula-box">
+            a/b + c/d = (ad + bc) / bd<br>
+            a/b × c/d = ac / bd<br>
+            Additive inverse of a/b = –a/b<br>
+            Multiplicative inverse = b/a
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Between any two rational numbers, there are infinitely many rational numbers.</li>
+              <li>0 is the additive identity; 1 is the multiplicative identity.</li>
+              <li>Rational numbers are dense on the number line.</li>
+              <li>Properties: closure, commutative, associative hold for +, ×. Not for – and ÷.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch 2 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">📏</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 02</div>
+            <div class="card-title">Linear Equations in One Variable</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Equations with one variable where highest power is 1. Solve by balancing both sides.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">Transposition</span>
+            <span class="concept-tag tag-math">Variable</span>
+            <span class="concept-tag tag-math">Solution</span>
+          </div>
+          <div class="formula-box">
+            ax + b = c → x = (c – b) / a<br>
+            Cross multiplication:<br>
+            a/b = c/d → ad = bc
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Same operation on both sides keeps the equation balanced.</li>
+              <li>Transposing means moving terms across = with sign change.</li>
+              <li>Used to solve word problems: ages, money, distances.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch 3 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">📐</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 03</div>
+            <div class="card-title">Understanding Quadrilaterals</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Properties of quadrilaterals — parallelogram, rhombus, rectangle, square, trapezium and kite.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">Polygon</span>
+            <span class="concept-tag tag-math">Angle Sum</span>
+            <span class="concept-tag tag-math">Diagonal</span>
+          </div>
+          <div class="formula-box">
+            Sum of interior angles = (n–2)×180°<br>
+            Quadrilateral: 360°<br>
+            Exterior angle sum = 360° (any polygon)
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Properties</h4>
+            <ul>
+              <li>Parallelogram: opposite sides equal & parallel, diagonals bisect each other.</li>
+              <li>Rectangle: all angles 90°, diagonals equal.</li>
+              <li>Rhombus: all sides equal, diagonals bisect at 90°.</li>
+              <li>Square: all sides equal, all angles 90°.</li>
+              <li>Trapezium: one pair of parallel sides.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch 4 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">🧊</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 04</div>
+            <div class="card-title">Practical Geometry</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Construction of special quadrilaterals with given measurements using ruler and compass.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">Construction</span>
+            <span class="concept-tag tag-math">Compass</span>
+            <span class="concept-tag tag-math">SSS / SAS</span>
+          </div>
+          <div class="formula-box">
+            5 measurements needed for unique quadrilateral:<br>
+            4 sides + 1 diagonal OR<br>
+            3 sides + 2 diagonals, etc.
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>A quadrilateral needs exactly 5 independent measurements.</li>
+              <li>Parallelogram constructed with 2 adjacent sides + 1 angle.</li>
+              <li>Rhombus: 1 side + 1 diagonal.</li>
+              <li>Square: 1 side only.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch 5 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">📊</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 05</div>
+            <div class="card-title">Data Handling</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Organising data, frequency tables, bar graphs, pie charts and probability basics.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">Mean</span>
+            <span class="concept-tag tag-math">Median</span>
+            <span class="concept-tag tag-math">Mode</span>
+            <span class="concept-tag tag-math">Probability</span>
+          </div>
+          <div class="formula-box">
+            Mean = Σx / n<br>
+            P(event) = favourable / total outcomes<br>
+            0 ≤ P(E) ≤ 1
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Histogram: continuous data with no gaps between bars.</li>
+              <li>Pie chart: central angle = (value/total) × 360°.</li>
+              <li>Median: middle value when arranged in order.</li>
+              <li>Mode: most frequently occurring value.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch 6 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">🔷</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 06</div>
+            <div class="card-title">Squares and Square Roots</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Perfect squares, properties, finding square roots by prime factorisation and long division.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">Perfect Square</span>
+            <span class="concept-tag tag-math">√ Root</span>
+            <span class="concept-tag tag-math">Pythagorean Triplet</span>
+          </div>
+          <div class="formula-box">
+            (a+b)² = a² + 2ab + b²<br>
+            Pythagorean triplet: 2m, m²–1, m²+1<br>
+            √(a×b) = √a × √b
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Square of odd number is odd; even is even.</li>
+              <li>Numbers ending in 2,3,7,8 are never perfect squares.</li>
+              <li>Sum of first n odd numbers = n².</li>
+              <li>Long division method used for large numbers.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch 7 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">∛</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 07</div>
+            <div class="card-title">Cubes and Cube Roots</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Perfect cubes and finding cube roots using prime factorisation method.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">Perfect Cube</span>
+            <span class="concept-tag tag-math">∛ Root</span>
+            <span class="concept-tag tag-math">Prime Factorisation</span>
+          </div>
+          <div class="formula-box">
+            (a+b)³ = a³ + 3a²b + 3ab² + b³<br>
+            ∛(a×b) = ∛a × ∛b<br>
+            ∛1000 = 10, ∛125 = 5
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Cube of odd = odd; cube of even = even.</li>
+              <li>Numbers ending in 1,4,5,6,9,0 — cubes end in same digit.</li>
+              <li>Group digits in 3s from right for cube root.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch 8 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">📈</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 08</div>
+            <div class="card-title">Comparing Quantities</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Percentage, profit/loss, discount, simple interest, compound interest and GST basics.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">%</span>
+            <span class="concept-tag tag-math">SI / CI</span>
+            <span class="concept-tag tag-math">Discount</span>
+            <span class="concept-tag tag-math">GST</span>
+          </div>
+          <div class="formula-box">
+            SI = PRT/100<br>
+            CI = P(1 + R/100)ⁿ – P<br>
+            Profit% = (Profit/CP)×100<br>
+            Discount = MP – SP
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>CI > SI for same P, R, T when T > 1 year.</li>
+              <li>GST = tax charged on sale of goods/services.</li>
+              <li>Selling Price = MP – Discount.</li>
+              <li>Loss% = (Loss/CP) × 100.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch 9 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">🔣</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 09</div>
+            <div class="card-title">Algebraic Expressions and Identities</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Multiplication of polynomials and standard algebraic identities.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">Monomial</span>
+            <span class="concept-tag tag-math">Identity</span>
+            <span class="concept-tag tag-math">Expansion</span>
+          </div>
+          <div class="formula-box">
+            (a+b)² = a²+2ab+b²<br>
+            (a–b)² = a²–2ab+b²<br>
+            (a+b)(a–b) = a²–b²<br>
+            (x+a)(x+b) = x²+(a+b)x+ab
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Identity is true for all values of variables.</li>
+              <li>Multiply each term of one polynomial by each term of other.</li>
+              <li>Like terms have same variable and same power.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch 10 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">🏗️</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 10</div>
+            <div class="card-title">Visualising Solid Shapes</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">3D shapes, Euler's formula, views (top/front/side), and nets of solids.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">Euler's Formula</span>
+            <span class="concept-tag tag-math">Nets</span>
+            <span class="concept-tag tag-math">Polyhedron</span>
+          </div>
+          <div class="formula-box">
+            Euler's Formula: F + V – E = 2<br>
+            (Faces + Vertices – Edges = 2)<br>
+            Cube: F=6, V=8, E=12
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Polyhedron: solid with flat faces (polygons).</li>
+              <li>Net: unfolded 3D shape on flat surface.</li>
+              <li>Prism has 2 identical polygonal bases.</li>
+              <li>Pyramid has one base, triangular lateral faces.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch 11 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">📦</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 11</div>
+            <div class="card-title">Mensuration</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Area & perimeter of polygons, surface area and volume of 3D solids.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">Area</span>
+            <span class="concept-tag tag-math">Volume</span>
+            <span class="concept-tag tag-math">CSA / TSA</span>
+          </div>
+          <div class="formula-box">
+            Trapezium: ½(a+b)×h<br>
+            Cuboid TSA = 2(lb+bh+lh)<br>
+            Cuboid Vol = l×b×h<br>
+            Cylinder Vol = πr²h<br>
+            Cylinder CSA = 2πrh
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>All Formulas</h4>
+            <table class="mini-table">
+              <tr><th>Shape</th><th>Area</th><th>Perimeter</th></tr>
+              <tr><td>Square</td><td>a²</td><td>4a</td></tr>
+              <tr><td>Rectangle</td><td>l×b</td><td>2(l+b)</td></tr>
+              <tr><td>Triangle</td><td>½×b×h</td><td>a+b+c</td></tr>
+              <tr><td>Circle</td><td>πr²</td><td>2πr</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch 12 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">⚡</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 12</div>
+            <div class="card-title">Exponents and Powers</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Laws of exponents, negative exponents, scientific notation and standard form.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">aᵐ × aⁿ</span>
+            <span class="concept-tag tag-math">a⁻ⁿ</span>
+            <span class="concept-tag tag-math">Scientific Notation</span>
+          </div>
+          <div class="formula-box">
+            aᵐ × aⁿ = aᵐ⁺ⁿ<br>
+            aᵐ ÷ aⁿ = aᵐ⁻ⁿ<br>
+            (aᵐ)ⁿ = aᵐⁿ<br>
+            a⁻ⁿ = 1/aⁿ, a⁰ = 1
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Scientific notation: a × 10ⁿ where 1 ≤ a &lt; 10.</li>
+              <li>Very large or small numbers expressed in standard form.</li>
+              <li>(ab)ᵐ = aᵐ × bᵐ</li>
+              <li>(a/b)ᵐ = aᵐ / bᵐ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch 13 -->
+      <div class="chapter-card math reveal">
+        <div class="card-header">
+          <div class="card-icon icon-math">📉</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 13</div>
+            <div class="card-title">Direct and Inverse Proportions</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Relationship between two quantities — direct proportion (both increase/decrease together) and inverse (one increases, other decreases).</div>
+          <div class="concepts">
+            <span class="concept-tag tag-math">Direct</span>
+            <span class="concept-tag tag-math">Inverse</span>
+            <span class="concept-tag tag-math">Constant k</span>
+          </div>
+          <div class="formula-box">
+            Direct: x/y = k (constant)<br>
+            x₁/y₁ = x₂/y₂<br>
+            Inverse: xy = k<br>
+            x₁y₁ = x₂y₂
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Speed × Time = Distance (inverse relationship between speed & time for fixed distance).</li>
+              <li>More workers → less time (inverse).</li>
+              <li>More speed → more distance covered (direct).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ==================== SCIENCE ==================== -->
+  <section id="science">
+    <div class="section-label reveal">
+      <span class="dot dot-sci"></span>
+      <span style="color:var(--sci-accent)">Science</span>
+    </div>
+    <div class="section-title reveal">8th Grade Science Chapters</div>
+    <div class="section-sub reveal">Physics, Chemistry & Biology — all in one place with clear explanations.</div>
+
+    <div class="chapter-grid">
+
+      <!-- Sc 1 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">🌾</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 01</div>
+            <div class="card-title">Crop Production and Management</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Agricultural practices, types of crops (Kharif & Rabi), soil preparation, irrigation, and storage.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Kharif</span>
+            <span class="concept-tag tag-sci">Rabi</span>
+            <span class="concept-tag tag-sci">Irrigation</span>
+            <span class="concept-tag tag-sci">Manure</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Kharif crops: June–Sept (Paddy, Maize, Cotton)<br>
+            Rabi crops: Nov–March (Wheat, Gram, Mustard)<br>
+            Zaid crops: summer season
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Ploughing loosens soil and allows roots to breathe.</li>
+              <li>Manure: natural, from animal waste. Fertiliser: chemical, artificial.</li>
+              <li>Weeds compete with crops for nutrients — removed by weeding or weedicides.</li>
+              <li>Threshing separates grain from stalk; winnowing removes chaff.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 2 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">🦠</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 02</div>
+            <div class="card-title">Microorganisms: Friend and Foe</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Types of microorganisms, their uses in food/medicine, diseases caused, and methods of preservation.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Bacteria</span>
+            <span class="concept-tag tag-sci">Virus</span>
+            <span class="concept-tag tag-sci">Fungi</span>
+            <span class="concept-tag tag-sci">Protozoa</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Useful: Curd (Lactobacillus), Bread (Yeast)<br>
+            Antibiotics: produced by Penicillium<br>
+            Nitrogen fixation: Rhizobium (legumes)
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Viruses can only reproduce inside a host cell.</li>
+              <li>Algae — simplest plants, produce oxygen.</li>
+              <li>Pasteurisation: heating milk to 70°C to kill bacteria.</li>
+              <li>Vaccination: dead/weak pathogens to build immunity.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 3 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">🔥</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 03</div>
+            <div class="card-title">Combustion and Flame</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Types of combustion, ignition temperature, types of flame, fire triangle and fire extinguishers.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Ignition Temp</span>
+            <span class="concept-tag tag-sci">Flame zones</span>
+            <span class="concept-tag tag-sci">Fire Triangle</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Combustion: Fuel + O₂ → CO₂ + H₂O + Heat<br>
+            Fire Triangle: Fuel + Heat + Oxygen<br>
+            Remove any one → fire extinguishes
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Outer zone (blue): complete combustion, hottest.</li>
+              <li>Middle zone (yellow): partial combustion.</li>
+              <li>Inner zone (dark): unburnt vapours, coolest.</li>
+              <li>CO₂ extinguisher: cuts off O₂ supply.</li>
+              <li>Spontaneous combustion: no external heat needed.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 4 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">♻️</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 04</div>
+            <div class="card-title">Conservation of Plants and Animals</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Deforestation, wildlife sanctuaries, national parks, biosphere reserves, and Red Data Book.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Deforestation</span>
+            <span class="concept-tag tag-sci">Biosphere Reserve</span>
+            <span class="concept-tag tag-sci">Endangered</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Biosphere Reserve ⊃ National Park ⊃ Sanctuary<br>
+            Endemic species: found only in specific area<br>
+            Extinct species: no longer exist on Earth
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Flora: plants of a region. Fauna: animals of a region.</li>
+              <li>Reforestation: replanting trees in deforested areas.</li>
+              <li>Red Data Book: records threatened/endangered species.</li>
+              <li>Migration: seasonal movement of animals to another region.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 5 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">🧫</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 05</div>
+            <div class="card-title">Cell — Structure and Functions</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Basic unit of life, parts of a cell, difference between plant and animal cells, unicellular vs multicellular.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Nucleus</span>
+            <span class="concept-tag tag-sci">Cell Membrane</span>
+            <span class="concept-tag tag-sci">Organelles</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Plant cell extras: Cell wall, Chloroplast, Large vacuole<br>
+            Animal cell extras: Centriole<br>
+            Robert Hooke (1665): first observed cells
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Cell membrane: selectively permeable, controls entry/exit.</li>
+              <li>Cytoplasm: jelly-like fluid containing organelles.</li>
+              <li>Nucleus: controls all cell activities, contains DNA.</li>
+              <li>Plastids only in plant cells — chloroplasts make food.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 6 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">🔁</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 06</div>
+            <div class="card-title">Reproduction in Animals</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Sexual and asexual reproduction, internal/external fertilisation, viviparous and oviparous animals.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Fertilisation</span>
+            <span class="concept-tag tag-sci">Zygote</span>
+            <span class="concept-tag tag-sci">Metamorphosis</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Egg + Sperm → Zygote → Embryo → Foetus<br>
+            Oviparous: lay eggs (birds, fish)<br>
+            Viviparous: give birth (humans, mammals)
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Budding (Hydra), Binary fission (Amoeba) = asexual.</li>
+              <li>Cloning produces genetically identical organisms.</li>
+              <li>Metamorphosis: change in body form (tadpole → frog).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 7 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">👁️</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 07</div>
+            <div class="card-title">Reaching the Age of Adolescence</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Puberty changes, hormones, reproductive health, sex determination in humans.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Hormones</span>
+            <span class="concept-tag tag-sci">Puberty</span>
+            <span class="concept-tag tag-sci">Chromosomes</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Testosterone (testes) → male characteristics<br>
+            Oestrogen (ovary) → female characteristics<br>
+            XX = female, XY = male<br>
+            Pituitary: master gland
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Adolescence: 11–18 years; puberty onset.</li>
+              <li>Insulin (pancreas) regulates blood sugar.</li>
+              <li>Adrenalin (adrenal gland): fight-or-flight response.</li>
+              <li>Sex determined by father's chromosome (X or Y).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 8 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">💧</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 08</div>
+            <div class="card-title">Force and Pressure</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Types of force, contact vs non-contact forces, pressure, atmospheric pressure and fluids.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Force</span>
+            <span class="concept-tag tag-sci">Pressure</span>
+            <span class="concept-tag tag-sci">Friction</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Pressure = Force / Area (P = F/A)<br>
+            Unit: Pascal (Pa) = N/m²<br>
+            Atmospheric pressure ≈ 10⁵ Pa at sea level
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Contact forces: muscular, friction, spring. Non-contact: gravity, magnetic, electrostatic.</li>
+              <li>Pressure increases with depth in liquids.</li>
+              <li>Liquids exert equal pressure in all directions (Pascal's law concept).</li>
+              <li>Pointed objects exert more pressure (small area).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 9 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">⚡</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 09</div>
+            <div class="card-title">Friction</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Types of friction, factors affecting it, advantages, disadvantages and ways to reduce it.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Static</span>
+            <span class="concept-tag tag-sci">Kinetic</span>
+            <span class="concept-tag tag-sci">Rolling</span>
+            <span class="concept-tag tag-sci">Fluid</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Static > Kinetic > Rolling friction<br>
+            Friction ∝ weight of object<br>
+            Friction ∝ roughness of surface
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Friction always acts opposite to direction of motion.</li>
+              <li>Lubricants (oil, grease) reduce friction.</li>
+              <li>Ball bearings convert sliding → rolling friction.</li>
+              <li>Friction causes wear and heat.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 10 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">🔊</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 10</div>
+            <div class="card-title">Sound</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Production, propagation, properties of sound, loudness, pitch, frequency, and noise pollution.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Frequency</span>
+            <span class="concept-tag tag-sci">Amplitude</span>
+            <span class="concept-tag tag-sci">Decibel</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Speed of sound in air ≈ 344 m/s (at 22°C)<br>
+            Frequency: Hz (cycles/second)<br>
+            Audible range: 20 Hz – 20,000 Hz<br>
+            Loudness ∝ Amplitude²
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Sound needs a medium — cannot travel in vacuum.</li>
+              <li>Pitch depends on frequency (high f = high pitch).</li>
+              <li>Infrasound: &lt;20 Hz. Ultrasound: &gt;20,000 Hz.</li>
+              <li>Noise pollution: above 85 dB harmful to hearing.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 11 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">⚡</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 11</div>
+            <div class="card-title">Chemical Effects of Electric Current</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Conductors, insulators, electrolytes, electrolysis and electroplating process.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Electrolysis</span>
+            <span class="concept-tag tag-sci">Electrode</span>
+            <span class="concept-tag tag-sci">Electroplating</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Electrolysis: current through liquid → chemical change<br>
+            Anode (+) → oxidation<br>
+            Cathode (–) → reduction/deposition<br>
+            LED glows = good conductor
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Electrolytes: liquids that conduct electricity (salt water, acid).</li>
+              <li>Pure water: poor conductor. Salt water: good conductor.</li>
+              <li>Electroplating: depositing a thin layer of metal on object.</li>
+              <li>Used in chrome-plating car parts, gold-plating jewellery.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 12 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">☀️</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 12</div>
+            <div class="card-title">Some Natural Phenomena</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Lightning, thunderstorms, earthquakes — causes, safety measures and seismographs.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Lightning</span>
+            <span class="concept-tag tag-sci">Earthquake</span>
+            <span class="concept-tag tag-sci">Seismograph</span>
+            <span class="concept-tag tag-sci">Richter Scale</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Lightning = electrical discharge between clouds/ground<br>
+            Earthquake: tectonic plates moving<br>
+            Richter scale: measures earthquake magnitude<br>
+            Epicentre: point on surface above focus
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Lightning conductor protects buildings — provides safe path to ground.</li>
+              <li>During thunderstorm: avoid open ground, tall trees, metal objects.</li>
+              <li>Earthquake safety: drop, cover, hold. Go under desk or table.</li>
+              <li>Seismograph records seismic waves (P-waves & S-waves).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 13 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">🌈</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 13</div>
+            <div class="card-title">Light</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Laws of reflection, regular vs diffuse reflection, plane mirrors, periscope and human eye.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Reflection</span>
+            <span class="concept-tag tag-sci">Angle of Incidence</span>
+            <span class="concept-tag tag-sci">Kaleidoscope</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Law of Reflection: ∠i = ∠r<br>
+            Normal ⊥ mirror surface<br>
+            Plane mirror image: virtual, erect, same size, laterally inverted
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Regular reflection: smooth surface, parallel rays reflect parallel.</li>
+              <li>Diffuse/irregular: rough surface, rays scatter.</li>
+              <li>Periscope uses 2 plane mirrors at 45°.</li>
+              <li>Kaleidoscope: 3 mirrors at 60°, creates patterns.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 14 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">⛽</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 14</div>
+            <div class="card-title">Coal and Petroleum</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Formation of fossil fuels, fractional distillation of petroleum, natural gas and conservation.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Fossil Fuels</span>
+            <span class="concept-tag tag-sci">Refining</span>
+            <span class="concept-tag tag-sci">CNG</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Coal formation: ancient plant matter + pressure + heat<br>
+            Petroleum fractions (low→high boiling):<br>
+            Gas → Petrol → Kerosene → Diesel → Fuel Oil → Bitumen
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Fossil fuels are non-renewable — take millions of years to form.</li>
+              <li>Coke (from coal): hard, porous carbon, used in steel.</li>
+              <li>Coal tar: used in dyes, explosives, roads.</li>
+              <li>Natural gas: mainly methane (CH₄), cleanest fossil fuel.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 15 -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">🌍</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 15</div>
+            <div class="card-title">Pollution of Air and Water</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Causes of air/water pollution, greenhouse effect, global warming, acid rain, and purification methods.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Greenhouse Effect</span>
+            <span class="concept-tag tag-sci">Acid Rain</span>
+            <span class="concept-tag tag-sci">Potable Water</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Acid rain: SO₂ + H₂O → H₂SO₄<br>
+            CO₂ + H₂O → H₂CO₃<br>
+            Greenhouse gases: CO₂, CH₄, N₂O<br>
+            Potable water: safe for drinking
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Global warming: rise in Earth's average temperature due to greenhouse gases.</li>
+              <li>Smog = smoke + fog, causes respiratory problems.</li>
+              <li>Water purification: aeration → coagulation → filtration → chlorination.</li>
+              <li>Potable water should be colourless, odourless, tasteless.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 16 - Materials (Metals/Non-metals) -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">🔩</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 16</div>
+            <div class="card-title">Materials: Metals and Non-metals</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Physical and chemical properties of metals/non-metals, reactivity series, uses and alloys.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Ductile</span>
+            <span class="concept-tag tag-sci">Malleable</span>
+            <span class="concept-tag tag-sci">Reactivity Series</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Metal + O₂ → Metal oxide (basic)<br>
+            Non-metal + O₂ → Non-metal oxide (acidic)<br>
+            Metal + acid → Salt + H₂↑<br>
+            Reactivity: K > Na > Ca > Mg > Al > Zn > Fe > Cu > Ag > Au
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Metals are lustrous, ductile, malleable, good conductors.</li>
+              <li>Mercury: only liquid metal at room temperature.</li>
+              <li>Iodine: non-metal with lustrous appearance.</li>
+              <li>Alloys: mixture of metals (brass = Cu+Zn, bronze = Cu+Sn).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sc 17 - Synthetic Fibres -->
+      <div class="chapter-card sci reveal">
+        <div class="card-header">
+          <div class="card-icon icon-sci">🧵</div>
+          <div class="card-meta">
+            <div class="card-num">CHAPTER 17</div>
+            <div class="card-title">Synthetic Fibres and Plastics</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-desc">Types of synthetic fibres, thermoplastics, thermosetting plastics and environmental impact.</div>
+          <div class="concepts">
+            <span class="concept-tag tag-sci">Nylon</span>
+            <span class="concept-tag tag-sci">Polyester</span>
+            <span class="concept-tag tag-sci">Thermoplastic</span>
+          </div>
+          <div class="formula-box sci-formula">
+            Nylon: first fully synthetic fibre (1935)<br>
+            Polyester (PET): used in bottles, clothes<br>
+            Thermoplastic: can be remoulded (PVC, polythene)<br>
+            Thermosetting: cannot remould (Bakelite, melamine)
+          </div>
+          <button class="expand-btn" onclick="toggle(this)">More details <span class="arrow">▾</span></button>
+          <div class="expand-content">
+            <h4>Key Points</h4>
+            <ul>
+              <li>Synthetic fibres made from petrochemicals.</li>
+              <li>4Rs: Reduce, Reuse, Recycle, Recover.</li>
+              <li>Plastics non-biodegradable — persist in environment.</li>
+              <li>Biodegradable: cotton, paper, wood, wool.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- STUDY TIPS -->
+  <section id="tips">
+    <div class="section-label reveal">
+      <span class="dot" style="background:var(--purple)"></span>
+      <span style="color:var(--purple)">Study Tips</span>
+    </div>
+    <div class="section-title reveal">How to Score High</div>
+    <div class="section-sub reveal">Simple strategies that actually work for 8th grade exams.</div>
+
+    <div class="fact-strip reveal">
+      <div class="fact-item">
+        <span class="fact-num" style="color:var(--purple); font-size:1.4rem">📝</span>
+        <span class="fact-label" style="color:var(--text);font-size:0.88rem">Write all formulas on one sheet and revise daily</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-num" style="color:var(--blue); font-size:1.4rem">🔁</span>
+        <span class="fact-label" style="color:var(--text);font-size:0.88rem">Solve 5 numerals from each Maths chapter</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-num" style="color:var(--sci-accent); font-size:1.4rem">🧪</span>
+        <span class="fact-label" style="color:var(--text);font-size:0.88rem">Draw and label diagrams for Science (eye, cell, flame)</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-num" style="color:var(--highlight); font-size:1.4rem">⏱️</span>
+        <span class="fact-label" style="color:var(--text);font-size:0.88rem">Practice previous year GSCERT question papers</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Made for GSCERT Class 8 students in Goa 🌴 · Maths & Science Syllabus · Study hard, score high!
+</footer>
+
+<script>
+  // FLOATING FORMULAS in hero
+  const formulas = ['x² + y²', 'πr²', 'F+V-E=2', 'SI=PRT/100', 'a²-b²', '√2', 'H₂O', 'CO₂', 'aᵐ×aⁿ', 'P=F/A', 'λf=v', '∛125'];
+  const container = document.getElementById('floatContainer');
+  formulas.forEach((f, i) => {
+    const el = document.createElement('div');
+    el.className = 'float-f';
+    el.textContent = f;
+    el.style.left = (5 + Math.random() * 90) + '%';
+    el.style.animationDuration = (15 + Math.random() * 20) + 's';
+    el.style.animationDelay = (Math.random() * 15) + 's';
+    container.appendChild(el);
+  });
+
+  // EXPAND TOGGLE
+  function toggle(btn) {
+    btn.classList.toggle('open');
+    const content = btn.nextElementSibling;
+    content.classList.toggle('open');
+  }
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
